@@ -15,7 +15,6 @@
 
     <link name="${name}">
       <visual>
-        <origin xyz="0 0 0" rpy="${0.5 * pi} 0 0" />
         <geometry>
           <mesh filename="package://sfg_tb4_description/mesh/base_link.glb" />
         </geometry>
@@ -78,7 +77,6 @@
 
     <link name="camera_back_mount">
       <visual>
-        <origin xyz="0 0 0" rpy="${0.5 * pi} 0 0" />
         <geometry>
           <mesh filename="package://sfg_tb4_description/mesh/camera_back_mount.glb" />
         </geometry>
@@ -99,7 +97,6 @@
 
     <link name="tracker_left_mount">
       <visual>
-        <origin xyz="0 0 0" rpy="${0.5 * pi} 0 0" />
         <geometry>
           <mesh filename="package://sfg_tb4_description/mesh/tracker_left_mount.glb" />
         </geometry>
@@ -120,7 +117,6 @@
 
     <link name="lidar_right_mount">
       <visual>
-        <origin xyz="0 0 0" rpy="${0.5 * pi} 0 0" />
         <geometry>
           <mesh filename="package://sfg_tb4_description/mesh/lidar_right_mount.glb" />
         </geometry>
