@@ -2,7 +2,9 @@
 <robot name="tb4" xmlns:xacro="http://www.ros.org/wiki/xacro">
   <xacro:include filename="$(find sfg_tb4_description)/xacro/robot_description.xacro" />
 
-  <xacro:tb4_robot_description>
+  <xacro:arg name="cargo_bay_type" default="default" />
+
+  <xacro:tb4_robot_description cargo_bay_type="$(arg cargo_bay_type)">
     <origin xyz="0 0 0" rpy="0 0 0" />
   </xacro:tb4_robot_description>
 </robot>
