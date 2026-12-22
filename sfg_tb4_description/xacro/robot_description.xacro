@@ -1,9 +1,11 @@
 <?xml version="1.0"?>
 <robot name="tb4" xmlns:xacro="http://www.ros.org/wiki/xacro">
-  <xacro:macro name="tb4_robot_description" params="name:='base_link' parent:='' *origin">
+  <xacro:macro name="tb4_robot_description"
+    params="name:='base_link' parent:='' cargo_bay_type:='default' *origin">
     <xacro:include filename="$(find sfg_peripherals_description)/xacro/base_marker_tree.xacro" />
     <xacro:include filename="$(find sfg_peripherals_description)/xacro/livox_mid360.xacro" />
     <xacro:include filename="$(find sfg_peripherals_description)/xacro/luxonis_oakd_pro.xacro" />
+    <xacro:include filename="$(find sfg_peripherals_description)/xacro/te_ant_w63_cw_rcs_rps.xacro" />
 
     <xacro:if value="${parent != ''}">
       <joint name="${name}_joint" type="fixed">
@@ -19,54 +21,86 @@
           <mesh filename="package://sfg_tb4_description/mesh/base_link.glb" />
         </geometry>
       </visual>
+      <visual>
+        <geometry>
+          <mesh filename="package://sfg_tb4_description/mesh/cargo_bay_${cargo_bay_type}.glb" />
+        </geometry>
+      </visual>
     </link>
 
     <!-- left wheel -->
     <joint name="left_wheel_joint" type="continuous">
       <parent link="${name}" />
       <child link="left_wheel" />
-      <origin xyz="-0.0005 0.11755 0.03605" rpy="${pi/2} 0 0" />
+      <origin xyz="-0.0005 0.11755 0.03605" rpy="0 0 0" />
       <axis xyz="0 1 0" />
     </joint>
 
-    <link name="left_wheel">
-      <collision>
-        <geometry>
-          <cylinder radius="0.036" length="0.015" />
-        </geometry>
-      </collision>
-    </link>
+    <link name="left_wheel" />
 
     <!-- right wheel -->
     <joint name="right_wheel_joint" type="continuous">
       <parent link="${name}" />
       <child link="right_wheel" />
-      <origin xyz="-0.0005 -0.11755 0.03605" rpy="${pi/2} 0 0" />
+      <origin xyz="-0.0005 -0.11755 0.03605" rpy="0 0 0" />
       <axis xyz="0 1 0" />
     </joint>
 
-    <link name="right_wheel">
-      <collision>
-        <geometry>
-          <cylinder radius="0.036" length="0.015" />
-        </geometry>
-      </collision>
-    </link>
+    <link name="right_wheel" />
 
-    <!-- caster wheel -->
-    <joint name="caster_wheel_joint" type="fixed">
+    <!-- front caster wheel -->
+    <joint name="front_caster_wheel_joint" type="fixed">
       <parent link="${name}" />
-      <child link="caster_wheel" />
+      <child link="front_caster_wheel" />
       <origin xyz="0.126 0 0.01389" rpy="0 0 0" />
     </joint>
 
-    <link name="caster_wheel">
-      <collision>
+    <link name="front_caster_wheel" />
+
+    <xacro:if value="${cargo_bay_type == 'with_caster_wheel'}">
+      <!-- rear caster wheel -->
+      <joint name="rear_caster_wheel_joint" type="fixed">
+        <parent link="${name}" />
+        <child link="rear_caster_wheel" />
+        <origin xyz="-0.17502 0 0.01389" rpy="0 0 0" />
+      </joint>
+
+      <link name="rear_caster_wheel" />
+    </xacro:if>
+
+    <!-- wifi module -->
+    <joint name="wifi_module_joint" type="fixed">
+      <parent link="${name}" />
+      <child link="wifi_module" />
+      <origin xyz="-0.02898 -0.00742 0.10282" rpy="${0.5 * pi} 0 0" />
+    </joint>
+
+    <link name="wifi_module" />
+
+    <!-- antenna mount -->
+    <joint name="antenna_mount_joint" type="fixed">
+      <parent link="${name}" />
+      <child link="antenna_mount" />
+      <origin xyz="-0.126 0 0.09339" rpy="0 0 0" />
+    </joint>
+
+    <link name="antenna_mount">
+      <visual>
         <geometry>
-          <sphere radius="0.013" />
+          <mesh filename="package://sfg_tb4_description/mesh/antenna_mount.glb" />
         </geometry>
-      </collision>
+      </visual>
     </link>
+
+    <!-- main wifi antenna -->
+    <xacro:te_ant_w63_cw_rcs_rps name="main_wifi_antenna" parent="antenna_mount">
+      <origin xyz="-0.01026 -0.03734 0.0109" rpy="${0.5 * pi} 0 -1.30334" />
+    </xacro:te_ant_w63_cw_rcs_rps>
+
+    <!-- auxiliary wifi antenna -->
+    <xacro:te_ant_w63_cw_rcs_rps name="auxiliary_wifi_antenna" parent="antenna_mount">
+      <origin xyz="-0.01026 0.03734 0.0109" rpy="${0.5 * pi} 0 -1.83825" />
+    </xacro:te_ant_w63_cw_rcs_rps>
 
     <!-- camera back mount -->
     <joint name="camera_back_mount_joint" type="fixed">
